@@ -1,0 +1,50 @@
+{
+  "username": "rust3m",
+  "name": "RUSTAM",
+  "role": "Odoo geliştirici · Python, web ve mobil",
+  "location": "Türkiye",
+  "avatar": {
+    "crop": { "left": 95, "top": 98, "size": 165 },
+    "mask": [[113,150],[116,138],[126,126],[134,114],[148,106],[165,102],[180,101],[198,104],[212,111],[224,124],[229,140],[230,162],[233,170],[231,190],[226,198],[230,222],[238,232],[255,244],[262,250],[262,265],[110,265],[128,256],[150,250],[160,250],[150,238],[142,222],[134,202],[131,190],[124,180],[114,165]]
+  },
+  "about": [
+    { "message": "Odoo 17, 18 ve 19 için modül geliştiriyorum", "date": "Ara 2026" },
+    { "message": "promptla.app'in web tarafını geliştiriyorum", "date": "Ara 2026" },
+    { "message": "kişisel portfolyo sitemi güncelledim", "date": "May 2025" },
+    { "message": "Nova IT Academy'de yazılım eğitmenliğine başladım", "date": "2024" },
+    { "message": "Okuma Dostu: okuma güçlüğü çekenler için Python projesi", "date": "2024" },
+    { "message": "Bursa Uludağ Üni. BÖTE bölümünü tamamladım", "date": "2023" },
+    { "message": "GitHub'a katıldım", "date": "Eyl 2022" }
+  ],
+  "stack": [
+    ["Odoo", "Odoo"], ["HTML", "Html5"], ["CSS", "Css"], ["JavaScript", "Javascript"], ["TypeScript", "Typescript"],
+    ["React", "React"], ["Angular", "Angular"], ["Node.js", "Nodedotjs"], ["Python", "Python"],
+    ["Flutter", "Flutter"], ["Cloudflare", "Cloudflare"], ["Git", "Git"],
+    ["GitHub", "Github"], ["Photoshop", "text:Ps"], ["Illustrator", "text:Ai"], ["Premiere", "text:Pr"]
+  ],
+  "odoo": {
+    "versions": ["17", "18", "19"],
+    "modules": [
+      { "name": "Satın alma", "text": "talep, onay akışı ve yetkilendirme", "version": "17" },
+      { "name": "Üretim (MRP)", "text": "kiosk ekranı ve iş emri çıktıları", "version": "17" },
+      { "name": "Muhasebe", "text": "ödeme planı ve avans takibi", "version": "17" },
+      { "name": "Personel", "text": "giriş-çıkış cihazı entegrasyonu, RFID", "version": "17" },
+      { "name": "Belgeler", "text": "çıktı şablonları ve OCR", "version": "17" },
+      { "name": "Portal", "text": "React ile satın alma portalı", "version": "17" },
+      { "name": "Ana menü", "text": "OWL ile tam ekran uygulama menüsü", "version": "19" },
+      { "name": "Giriş sayfası", "text": "tasarım ayarları ve giriş koruması", "version": "19" }
+    ]
+  },
+  "projects": [
+    { "name": "promptla-web", "url": "https://github.com/rust3m/promptla-web", "description": "promptla.app'in web sitesi ve paylaşım önizlemelerini üreten Cloudflare Worker.", "language": "HTML", "tags": ["cloudflare", "worker", "web"] },
+    { "name": "portfolio", "url": "https://github.com/rust3m/portfolio", "description": "Hakkımda, deneyimler ve iletişim sayfalarından oluşan kişisel portfolyo sitem.", "language": "HTML", "tags": ["css", "portfolyo"] },
+    { "name": "RM", "url": "https://github.com/rust3m/RM", "description": "Yazılım hizmetlerimi tanıtan tek sayfalık web sitem.", "language": "HTML", "tags": ["css", "tanıtım"] },
+    { "name": "tüm repolar", "url": "https://github.com/rust3m?tab=repositories", "description": "Diğer çalışmalarım ve yeni projeler için repo listeme göz at.", "language": "", "tags": ["github", "repolar"] }
+  ],
+  "links": [
+    { "name": "Instagram", "icon": "Instagram", "url": "https://www.instagram.com/rust3m_/" },
+    { "name": "GitHub", "icon": "Github", "url": "https://github.com/rust3m" },
+    { "name": "LinkedIn", "icon": "text:in", "url": "https://www.linkedin.com/in/rustammehdiyev" },
+    { "name": "E-posta", "icon": "Gmail", "url": "mailto:rustem.mehdiyev.1@gmail.com" }
+  ]
+}

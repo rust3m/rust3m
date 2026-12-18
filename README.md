@@ -1,0 +1,51 @@
+<!-- Bu dosyayı profile/render.mjs üretir; değişiklik için profile/config.json dosyasını düzenle. -->
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="RUSTAM - Odoo geliştirici · Python, web ve mobil"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Hakkımda: Odoo 17, 18 ve 19 için modül geliştiriyorum; promptla.app'in web tarafını geliştiriyorum; kişisel portfolyo sitemi güncelledim; Nova IT Academy'de yazılım eğitmenliğine başladım; Okuma Dostu: okuma güçlüğü çekenler için Python projesi; Bursa Uludağ Üni. BÖTE bölümünü tamamladım; GitHub'a katıldım"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Kullandığım araçlar: Odoo, HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js, Python, Flutter, Cloudflare, Git, GitHub, Photoshop, Illustrator, Premiere"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/odoo-dark.svg"><img src="profile/cards/odoo-light.svg" width="100%" alt="Odoo 17, 18, 19 modülleri: Satın alma (talep, onay akışı ve yetkilendirme); Üretim (MRP) (kiosk ekranı ve iş emri çıktıları); Muhasebe (ödeme planı ve avans takibi); Personel (giriş-çıkış cihazı entegrasyonu, RFID); Belgeler (çıktı şablonları ve OCR); Portal (React ile satın alma portalı); Ana menü (OWL ile tam ekran uygulama menüsü); Giriş sayfası (tasarım ayarları ve giriş koruması)"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="İstatistikler: 9 commit, 0 PR, 0 issue, 0 yıldız, 4 repo"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Diller: HTML %62, CSS %26, JavaScript %12"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Son bir yılda 8 katkı, güncel seri 0 gün, en uzun seri 1 gün"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projeler"></picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/rust3m/promptla-web"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="promptla-web: promptla.app'in web sitesi ve paylaşım önizlemelerini üreten Cloudflare Worker."></picture></a>
+<a href="https://github.com/rust3m/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="portfolio: Hakkımda, deneyimler ve iletişim sayfalarından oluşan kişisel portfolyo sitem."></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/rust3m/RM"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="RM: Yazılım hizmetlerimi tanıtan tek sayfalık web sitem."></picture></a>
+<a href="https://github.com/rust3m?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="tüm repolar: Diğer çalışmalarım ve yeni projeler için repo listeme göz at."></picture></a>
+</p>
+
+<p align="center">
+<a href="https://www.instagram.com/rust3m_/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="Instagram"></picture></a>
+<a href="https://github.com/rust3m"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="GitHub"></picture></a>
+<a href="https://www.linkedin.com/in/rustammehdiyev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></picture></a>
+<a href="mailto:rustem.mehdiyev.1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="23%" alt="E-posta"></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture>
+</p>
