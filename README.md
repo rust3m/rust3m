@@ -19,12 +19,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/en/stats-dark.svg"><img src="profile/cards/en/stats-light.svg" width="49%" alt="Stats: 10 commits, 0 PRs, 0 issues, 0 stars, 5 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/en/stats-dark.svg"><img src="profile/cards/en/stats-light.svg" width="49%" alt="Stats: 11 commits, 0 PRs, 0 issues, 0 stars, 5 repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/en/languages-dark.svg"><img src="profile/cards/en/languages-light.svg" width="49%" alt="Languages: HTML 45%, JavaScript 37%, CSS 18%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/en/streak-dark.svg"><img src="profile/cards/en/streak-light.svg" width="100%" alt="last 12 months: 10 contributions, current streak 1 day, longest streak 1 day"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/en/streak-dark.svg"><img src="profile/cards/en/streak-light.svg" width="100%" alt="last 12 months: 11 contributions, current streak 1 day, longest streak 1 day"></picture>
 </p>
 
 <p align="center">
