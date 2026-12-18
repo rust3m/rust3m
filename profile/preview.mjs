@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
-  const card = /^\/cards\/[\w-]+\.svg$/.test(path);
+  const card = /^\/cards\/(en|tr)\/[\w-]+\.svg$/.test(path);
   if (path !== '/' && !card) return res.writeHead(404).end();
   try {
     const body = await readFile(new URL(card ? '.' + path : './preview.html', import.meta.url));

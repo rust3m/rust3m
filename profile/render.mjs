@@ -1,5 +1,5 @@
-// config.json + data/github.json -> profile/cards/*.svg, README.md ve profile/preview.html
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+// config.json + data/github.json -> profile/cards/*.svg, README.md, README.tr.md ve profile/preview.html
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
@@ -7,7 +7,19 @@ import subsetFont from 'subset-font';
 import * as icons from 'simple-icons';
 
 const here = p => new URL(p, import.meta.url);
-const cfg = JSON.parse(await readFile(here('./config.json'), 'utf8'));
+const rawCfg = JSON.parse(await readFile(here('./config.json'), 'utf8'));
+
+/* ---------- dil ---------- */
+// config.json içindeki { "en": ..., "tr": ... } değerlerinden seçili dili alır.
+const localize = (v, lang) => Array.isArray(v) ? v.map(x => localize(x, lang))
+  : v && typeof v === 'object' ? ('en' in v && 'tr' in v ? v[lang] : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, localize(x, lang)]))) : v;
+const UI = {
+  en: { locale: 'en-US', file: 'README.md', about: 'About', stackDir: 'ls ~/tools', stack: 'Tools I use', odoo: 'modules', stats: 'Stats', units: ['commits', 'PRs', 'issues', 'stars', 'repos'], other: 'Other', langs: 'Languages', pct: n => `${n}%`,
+    year: 'last 12 months', total: 'contributions', cur: 'current streak', best: 'longest streak', days: n => `${n} ${n === 1 ? 'day' : 'days'}`, projects: 'Projects', projectsDir: 'ls ~/projects' },
+  tr: { locale: 'tr-TR', file: 'README.tr.md', about: 'Hakkımda', stackDir: 'ls ~/araclar', stack: 'Kullandığım araçlar', odoo: 'modülleri', stats: 'İstatistikler', units: ['commit', 'PR', 'issue', 'yıldız', 'repo'], other: 'Diğer', langs: 'Diller', pct: n => `%${n}`,
+    year: 'son 1 yıl', total: 'toplam katkı', cur: 'güncel seri', best: 'en uzun seri', days: n => `${n} gün`, projects: 'Projeler', projectsDir: 'ls ~/projeler' },
+};
+let cfg = localize(rawCfg, 'en'), ui = UI.en;
 
 /* ---------- veri ---------- */
 function sampleData() {
@@ -191,7 +203,7 @@ C.header = theme => {
 
 C.about = theme => {
   const step = 52, top = 108, n = cfg.about.length, len = (n - 1) * step;
-  const c = new Card(theme, 1280, top + n * step, `Hakkımda: ${cfg.about.map(a => a.message).join('; ')}`), { t } = c;
+  const c = new Card(theme, 1280, top + n * step, `${ui.about}: ${cfg.about.map(a => a.message).join('; ')}`), { t } = c;
   c.heading('about', 'git log --graph');
   c.css += `.l{animation-name:l;animation-timing-function:linear;stroke-dasharray:${len}}@keyframes l{0%{stroke-dashoffset:${len}}${n2(n * 0.35 / LOOP * 100)}%,88%{stroke-dashoffset:0;opacity:1}91%,99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:${len};opacity:0}}`;
   c.add(`<path class="l ${c.d(0.3)}" d="M52 ${top}v${len}" stroke="${t.accent}" stroke-width="3" fill="none"/>`);
@@ -210,8 +222,8 @@ C.about = theme => {
 
 C.stack = theme => {
   const cols = 8, gap = 14, s = n2((1200 - gap * (cols - 1)) / cols), rows = Math.ceil(cfg.stack.length / cols);
-  const c = new Card(theme, 1280, Math.round(84 + rows * (s + gap) + 22), `Kullandığım araçlar: ${cfg.stack.map(x => x[0]).join(', ')}`), { t } = c;
-  c.heading('stack', 'ls ~/araclar');
+  const c = new Card(theme, 1280, Math.round(84 + rows * (s + gap) + 22), `${ui.stack}: ${cfg.stack.map(x => x[0]).join(', ')}`), { t } = c;
+  c.heading('stack', ui.stackDir);
   c.css += `.t{animation-name:t}@keyframes t{0%{opacity:0;transform:scaleX(0)}4%,88%{opacity:1;transform:none}91%,100%{opacity:0;transform:scaleX(0)}}`;
   cfg.stack.forEach(([label, icon], i) => {
     const x = n2(40 + (i % cols) * (s + gap)), y = n2(84 + ((i / cols) | 0) * (s + gap));
@@ -224,7 +236,7 @@ C.stack = theme => {
 
 C.odoo = theme => {
   const { versions, modules } = cfg.odoo, gap = 16, w = (1200 - gap) / 2, h = 92, rows = Math.ceil(modules.length / 2);
-  const c = new Card(theme, 1280, 84 + rows * (h + gap) + 20, `Odoo ${versions.join(', ')} modülleri: ${modules.map(m => `${m.name} (${m.text})`).join('; ')}`), { t } = c;
+  const c = new Card(theme, 1280, 84 + rows * (h + gap) + 20, `Odoo ${versions.join(', ')} ${ui.odoo}: ${modules.map(m => `${m.name} (${m.text})`).join('; ')}`), { t } = c;
   c.heading('odoo', 'ls ~/addons');
   versions.forEach((v, i) => {
     const x = 1240 - (versions.length - i) * 74 + 10;
@@ -240,8 +252,8 @@ C.odoo = theme => {
 };
 
 C.stats = theme => {
-  const items = [['commit', data.stats.commits], ['PR', data.stats.prs], ['issue', data.stats.issues], ['yıldız', data.stats.stars], ['repo', data.stats.repos]];
-  const c = new Card(theme, 630, 440, `İstatistikler: ${items.map(([k, v]) => `${v} ${k}`).join(', ')}`), { t } = c;
+  const items = ['commits', 'prs', 'issues', 'stars', 'repos'].map((k, i) => [ui.units[i], data.stats[k]]);
+  const c = new Card(theme, 630, 440, `${ui.stats}: ${items.map(([k, v]) => `${v} ${k}`).join(', ')}`), { t } = c;
   c.heading('stats');
   c.sampleLabel();
   const MAX = 9, bw = 82, step = 29, floor = 376, gap = (550 - 5 * bw) / 4;
@@ -250,7 +262,7 @@ C.stats = theme => {
     const x = n2(40 + i * (bw + gap)), k = v > 0 ? Math.max(1, Math.round(Math.log(v + 1) / top * MAX)) : 0;
     c.add(`<rect x="${x}" y="${floor}" width="${bw}" height="5" rx="2" fill="${t.sq[1]}"/>`);
     for (let b = 0; b < k; b++) c.add(`<rect class="b ${c.d(0.2 + i * 0.15 + b * 0.14)}" x="${x}" y="${floor - (b + 1) * step}" width="${bw}" height="24" rx="5" fill="${ramp(t.sq.slice(1), (b + 1) / MAX)}"/>`);
-    c.add(c.text(x + bw / 2, floor - k * step - 14, v.toLocaleString('tr-TR'), { size: 26, bold: true, anchor: 'middle', cls: `f ${c.d(0.4 + i * 0.15 + k * 0.14)}` }),
+    c.add(c.text(x + bw / 2, floor - k * step - 14, v.toLocaleString(ui.locale), { size: 26, bold: true, anchor: 'middle', cls: `f ${c.d(0.4 + i * 0.15 + k * 0.14)}` }),
       c.text(x + bw / 2, floor + 34, label, { size: 19, fill: t.sub, anchor: 'middle' }));
   });
   return c;
@@ -258,13 +270,13 @@ C.stats = theme => {
 
 C.languages = theme => {
   let list = Object.entries(data.languages).sort((a, b) => b[1] - a[1]);
-  if (list.length > 5) list = [...list.slice(0, 4), ['Diğer', list.slice(4).reduce((s, l) => s + l[1], 0)]];
+  if (list.length > 5) list = [...list.slice(0, 4), [ui.other, list.slice(4).reduce((s, l) => s + l[1], 0)]];
   const total = list.reduce((s, l) => s + l[1], 0);
   // En büyük kalan yöntemi: kareler tam 100 etsin.
   const raw = list.map(([name, size]) => ({ name, pct: size / total * 100, n: Math.floor(size / total * 100) }));
   let left = total ? 100 - raw.reduce((s, l) => s + l.n, 0) : 0;
   for (const l of [...raw].sort((a, b) => (b.pct - b.n) - (a.pct - a.n))) if (left-- > 0) l.n++;
-  const c = new Card(theme, 630, 440, `Diller: ${raw.map(l => `${l.name} %${l.n}`).join(', ')}`), { t } = c;
+  const c = new Card(theme, 630, 440, `${ui.langs}: ${raw.map(l => `${l.name} ${ui.pct(l.n)}`).join(', ')}`), { t } = c;
   c.heading('languages');
   c.sampleLabel();
   let k = 0;
@@ -274,12 +286,12 @@ C.languages = theme => {
       c.add(`<rect ${box} fill="${t.sq[0]}"/><rect class="p ${c.d(0.2 + k * 0.025)}" ${box} fill="${t.lang[i]}"/>`);
     }
     const y = 108 + i * 58;
-    c.add(`<g class="f ${c.d(0.4 + i * 0.4)}"><rect x="392" y="${y - 15}" width="18" height="18" rx="4" fill="${t.lang[i]}"/>${c.text(422, y, l.name, { size: 21, bold: true })}${c.text(422, y + 25, `%${l.n}`, { size: 19, fill: t.sub })}</g>`);
+    c.add(`<g class="f ${c.d(0.4 + i * 0.4)}"><rect x="392" y="${y - 15}" width="18" height="18" rx="4" fill="${t.lang[i]}"/>${c.text(422, y, l.name, { size: 21, bold: true })}${c.text(422, y + 25, ui.pct(l.n), { size: 19, fill: t.sub })}</g>`);
   });
   return c;
 };
 
-const trDate = opts => d => new Intl.DateTimeFormat('tr-TR', { ...opts, timeZone: 'UTC' }).format(new Date(d));
+const trDate = opts => d => new Intl.DateTimeFormat(ui.locale, { ...opts, timeZone: 'UTC' }).format(new Date(d));
 const fmtDay = trDate({ day: 'numeric', month: 'short' }), fmtMonth = trDate({ month: 'short' });
 C.streak = theme => {
   const { days } = data;
@@ -291,8 +303,8 @@ C.streak = theme => {
   let cur = 0;
   while (end - cur >= 0 && days[end - cur].count > 0) cur++;
   const range = (n, i) => !n ? '' : n === 1 ? fmtDay(days[i].date) : `${fmtDay(days[i - n + 1].date)} - ${fmtDay(days[i].date)}`;
-  const c = new Card(theme, 1280, 330, `Son bir yılda ${data.totalContributions} katkı, güncel seri ${cur} gün, en uzun seri ${best[0]} gün`), { t } = c;
-  c.heading('streak', 'son 1 yıl');
+  const c = new Card(theme, 1280, 330, `${ui.year}: ${data.totalContributions} ${ui.total}, ${ui.cur} ${ui.days(cur)}, ${ui.best} ${ui.days(best[0])}`), { t } = c;
+  c.heading('streak', ui.year);
   c.sampleLabel();
   const off = new Date(days[0].date).getUTCDay(), weeks = Math.ceil((days.length + off) / 7), p = 870 / weeks, s = p * 0.82, y0 = 126;
   const marks = [], byWeek = new Map();
@@ -313,7 +325,7 @@ C.streak = theme => {
   }
   const pace = Math.min(0.2, 2.5 / Math.max(1, marks.length));
   marks.forEach(([x, y], i) => c.add(`<path class="p ${c.d(2 + i * pace)}" d="${sqPath(x, y, s, 2.5)}" fill="${t.sq[4]}" stroke="${t.text}" stroke-width="2"/>`));
-  [[data.totalContributions, 'toplam katkı', ''], [`${cur} gün`, 'güncel seri', range(cur, end)], [`${best[0]} gün`, 'en uzun seri', range(best[0], best[1])]].forEach(([v, label, note], i) => {
+  [[data.totalContributions, ui.total, ''], [ui.days(cur), ui.cur, range(cur, end)], [ui.days(best[0]), ui.best, range(best[0], best[1])]].forEach(([v, label, note], i) => {
     const y = 108 + i * 78;
     c.add(`<g class="f ${c.d(0.5 + i * 0.4)}">${c.text(950, y, String(v), { size: 32, bold: true, fill: t.hot })}${c.text(950, y + 27, label + (note ? ` · ${note}` : ''), { size: 17, fill: t.sub })}</g>`);
   });
@@ -321,8 +333,8 @@ C.streak = theme => {
 };
 
 C.projects = theme => {
-  const c = new Card(theme, 1280, 86, 'Projeler'), rnd = rand(7);
-  c.heading('projects', 'ls ~/projeler');
+  const c = new Card(theme, 1280, 86, ui.projects), rnd = rand(7);
+  c.heading('projects', ui.projectsDir);
   for (let i = 0; i < 24; i++) c.add(`<rect class="p ${c.d(0.2 + i * 0.07)}" x="${752 + i * 20.5}" y="35" width="16" height="16" rx="3" fill="${c.t.sq[Math.floor(rnd() * 5)]}"/>`);
   return c;
 };
@@ -335,8 +347,9 @@ function wrap(str, max) {
   }
   return lines;
 }
-cfg.projects.forEach((p, i) => {
+cfg.projects.forEach((_, i) => {
   C[`project-${i + 1}`] = theme => {
+    const p = cfg.projects[i];
     const c = new Card(theme, 630, 270, `${p.name}: ${p.description}`), { t } = c, lines = wrap(p.description, 41);
     if (lines.length > 3) throw new Error(`Açıklama çok uzun: ${p.name}`);
     const bits = parseInt(hash(p.name).slice(0, 7), 16);
@@ -359,8 +372,9 @@ cfg.projects.forEach((p, i) => {
   };
 });
 
-cfg.links.forEach((l, i) => {
+cfg.links.forEach((_, i) => {
   C[`link-${i + 1}`] = theme => {
+    const l = cfg.links[i];
     const c = new Card(theme, 300, 88, l.name), w = 56 + l.name.length * 14.4, x = (300 - w) / 2;
     c.add(`<g class="p ${c.d(0.2 + i * 0.2)}">${c.icon(l.icon, x + 20, 44, 36, c.t.hot)}${c.text(x + 56, 52, l.name, { size: 24, bold: true })}</g>`);
     return c;
@@ -379,26 +393,31 @@ C.footer = theme => {
 };
 
 /* ---------- yaz ---------- */
-const out = here('./cards/');
-await mkdir(out, { recursive: true });
-for (const f of await readdir(out)) if (f.endsWith('.svg')) await rm(new URL(f, out));
-const alt = {};
-for (const [name, make] of Object.entries(C)) for (const theme of ['light', 'dark']) {
-  const card = make(theme), svg = await card.svg();
-  alt[name] = card.title;
-  await sharp(Buffer.from(svg)).metadata(); // bozuk SVG burada hata verir
-  await writeFile(new URL(`${name}-${theme}.svg`, out), svg);
-}
-
-const pic = (n, w) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img src="profile/cards/${n}-light.svg" width="${w}" alt="${esc(alt[n])}"></picture>`;
+await rm(here('./cards/'), { recursive: true, force: true });
 const link = (url, inner) => `<a href="${esc(url)}">${inner}</a>`;
-const projects = cfg.projects.map((p, i) => link(p.url, pic(`project-${i + 1}`, '49%')));
-const blocks = [pic('header', '100%'), pic('about', '100%'), pic('stack', '100%'), pic('odoo', '100%'), `${pic('stats', '49%')}\n${pic('languages', '49%')}`, pic('streak', '100%'), pic('projects', '100%')];
-for (let i = 0; i < projects.length; i += 2) blocks.push(projects.slice(i, i + 2).join('\n'));
-blocks.push(cfg.links.map((l, i) => link(l.url, pic(`link-${i + 1}`, '23%'))).join('\n'), pic('footer', '100%'));
-const html = blocks.map(b => `<p align="center">\n${b}\n</p>`).join('\n\n');
-await writeFile(here('../README.md'), `<!-- Bu dosyayı profile/render.mjs üretir; değişiklik için profile/config.json dosyasını düzenle. -->\n\n${html}\n`);
-
-const view = theme => `<section class="${theme}">${html.replace(/<source[^>]*>/g, '').replaceAll('-light.svg', `-${theme}.svg`).replaceAll('profile/cards/', 'cards/')}</section>`;
-await writeFile(here('./preview.html'), `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>README önizleme</title><style>body{margin:0}section{padding:24px 12px}p{max-width:846px;margin:0 auto 16px;font:16px/1.5 system-ui}img{max-width:100%;vertical-align:middle}.dark{background:#0d1117}.light{background:#fff}</style>${view('dark')}${view('light')}</html>`);
-console.log(`${Object.keys(C).length * 2} kart yazıldı${sample ? ' (Sample data)' : ''}.`);
+let preview = '';
+for (const lang of Object.keys(UI)) {
+  ui = UI[lang];
+  cfg = localize(rawCfg, lang);
+  const dir = `profile/cards/${lang}/`, alt = {};
+  await mkdir(here(`../${dir}`), { recursive: true });
+  for (const [name, make] of Object.entries(C)) for (const theme of ['light', 'dark']) {
+    const card = make(theme), svg = await card.svg();
+    alt[name] = card.title;
+    await sharp(Buffer.from(svg)).metadata(); // bozuk SVG burada hata verir
+    await writeFile(here(`../${dir}${name}-${theme}.svg`), svg);
+  }
+  const pic = (n, w) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${dir}${n}-dark.svg"><img src="${dir}${n}-light.svg" width="${w}" alt="${esc(alt[n])}"></picture>`;
+  const projects = cfg.projects.map((p, i) => link(p.url, pic(`project-${i + 1}`, '49%')));
+  const blocks = [pic('header', '100%'), pic('about', '100%'), pic('stack', '100%'), pic('odoo', '100%'), `${pic('stats', '49%')}\n${pic('languages', '49%')}`, pic('streak', '100%'), pic('projects', '100%')];
+  for (let i = 0; i < projects.length; i += 2) blocks.push(projects.slice(i, i + 2).join('\n'));
+  blocks.push(cfg.links.map((l, i) => link(l.url, pic(`link-${i + 1}`, '23%'))).join('\n'), pic('footer', '100%'));
+  // README ziyaretçinin ülkesini bilemez; dil, üstteki linkle seçilir.
+  const url = f => `https://github.com/${cfg.username}/${cfg.username}/blob/main/${f}`;
+  const langs = lang === 'en' ? `<b>English</b> · ${link(url(UI.tr.file), 'Türkçe')}` : `${link(`https://github.com/${cfg.username}`, 'English')} · <b>Türkçe</b>`;
+  const html = `<p align="right">${langs}</p>\n\n${blocks.map(b => `<p align="center">\n${b}\n</p>`).join('\n\n')}`;
+  await writeFile(here(`../${ui.file}`), `<!-- Bu dosyayı profile/render.mjs üretir; değişiklik için profile/config.json dosyasını düzenle. -->\n\n${html}\n`);
+  for (const theme of ['dark', 'light']) preview += `<section class="${theme}">${html.replace(/<source[^>]*>/g, '').replaceAll('-light.svg', `-${theme}.svg`).replaceAll('profile/cards/', 'cards/')}</section>`;
+}
+await writeFile(here('./preview.html'), `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>README önizleme</title><style>body{margin:0}section{padding:24px 12px}p{max-width:846px;margin:0 auto 16px;font:16px/1.5 system-ui}img{max-width:100%;vertical-align:middle}.dark{background:#0d1117;color:#f0f6fc}.dark a{color:#4493f8}.light{background:#fff}</style>${preview}</html>`);
+console.log(`${Object.keys(C).length * 4} kart yazıldı${sample ? ' (Sample data)' : ''}.`);
