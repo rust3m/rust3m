@@ -17,12 +17,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="İstatistikler: 9 commit, 0 PR, 0 issue, 0 yıldız, 4 repo"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Diller: HTML %62, CSS %26, JavaScript %12"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="İstatistikler: 10 commit, 0 PR, 0 issue, 0 yıldız, 5 repo"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Diller: HTML %45, JavaScript %37, CSS %18"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Son bir yılda 8 katkı, güncel seri 0 gün, en uzun seri 1 gün"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Son bir yılda 10 katkı, güncel seri 1 gün, en uzun seri 1 gün"></picture>
 </p>
 
 <p align="center">
