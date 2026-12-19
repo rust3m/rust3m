@@ -20,7 +20,7 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tr/stats-dark.svg"><img src="profile/cards/tr/stats-light.svg" width="49%" alt="İstatistikler: 11 commit, 0 PR, 0 issue, 0 yıldız, 5 repo"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tr/languages-dark.svg"><img src="profile/cards/tr/languages-light.svg" width="49%" alt="Diller: HTML %45, JavaScript %37, CSS %18"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tr/languages-dark.svg"><img src="profile/cards/tr/languages-light.svg" width="49%" alt="Diller: HTML %44, JavaScript %38, CSS %18"></picture>
 </p>
 
 <p align="center">
