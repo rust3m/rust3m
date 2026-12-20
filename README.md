@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/en/streak-dark.svg"><img src="profile/cards/en/streak-light.svg" width="100%" alt="last 12 months: 11 contributions, current streak 1 day, longest streak 1 day"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/en/streak-dark.svg"><img src="profile/cards/en/streak-light.svg" width="100%" alt="last 12 months: 11 contributions, current streak 0 days, longest streak 1 day"></picture>
 </p>
 
 <p align="center">

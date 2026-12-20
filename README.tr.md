@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tr/streak-dark.svg"><img src="profile/cards/tr/streak-light.svg" width="100%" alt="son 1 yıl: 11 toplam katkı, güncel seri 1 gün, en uzun seri 1 gün"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tr/streak-dark.svg"><img src="profile/cards/tr/streak-light.svg" width="100%" alt="son 1 yıl: 11 toplam katkı, güncel seri 0 gün, en uzun seri 1 gün"></picture>
 </p>
 
 <p align="center">
